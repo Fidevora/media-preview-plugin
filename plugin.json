@@ -1,0 +1,32 @@
+{
+  "name": "media-preview",
+  "displayName": "Video & Audio Local Preview",
+  "version": "0.1.0",
+  "description": "Stream and preview local video (.mp4, .mov, .m4v, .webm, .mkv, .ogv) and audio (.mp3, .wav, .m4a, .aac, .flac, .ogg, .opus) files directly inside the Antigravity side pane with HTTP 206 Range seeking, no 10 MB limit, frame stepping, playback speed controls, and sidecar SRT/VTT subtitles.",
+  "author": {
+    "name": "Fidevora",
+    "url": "https://github.com/Fidevora"
+  },
+  "homepage": "https://github.com/Fidevora/media-preview-plugin",
+  "repository": "https://github.com/Fidevora/media-preview-plugin",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "media",
+    "video",
+    "audio",
+    "mp4",
+    "mov",
+    "mp3",
+    "streaming",
+    "preview",
+    "player",
+    "subtitles",
+    "local-first",
+    "privacy"
+  ],
+  "suggestedPrompts": [
+    "Preview a local MP4 video directly in the side pane",
+    "Open the local media player panel to browse recent videos",
+    "Check the local streaming media preview environment status"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "player": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/server/media_preview_server.py",
+        "--data-dir",
+        "${PLUGIN_DATA}",
+        "--html-path",
+        "${PLUGIN_ROOT}/ui/app.html"
+      ]
+    }
+  }
+}
