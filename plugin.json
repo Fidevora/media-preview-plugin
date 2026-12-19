@@ -1,7 +1,7 @@
 {
   "name": "media-preview",
   "displayName": "Video & Audio Local Preview",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stream and preview local video (.mp4, .mov, .m4v, .webm, .mkv, .ogv) and audio (.mp3, .wav, .m4a, .aac, .flac, .ogg, .opus) files directly inside the Antigravity side pane with HTTP 206 Range seeking, no 10 MB limit, frame stepping, playback speed controls, and sidecar SRT/VTT subtitles.",
   "author": {
     "name": "Fidevora",

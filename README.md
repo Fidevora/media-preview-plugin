@@ -1,7 +1,7 @@
 # Video & Audio Local Preview
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-D96B27.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.1.0-2E6B30.svg)](https://github.com/Fidevora/media-preview-plugin/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/Release-v0.1.1-2E6B30.svg)](https://github.com/Fidevora/media-preview-plugin/releases/tag/v0.1.1)
 [![MCP App](https://img.shields.io/badge/Protocol-MCP%20Apps-634E40.svg)](https://antigravity.google/docs/mcp-apps)
 [![Zero Python Deps](https://img.shields.io/badge/Python%20Deps-0%20(stdlib%20only)-2B5B84.svg)](#quick-install)
 
@@ -9,7 +9,15 @@ A lightweight, **local-first, privacy-first** plugin for **Google Antigravity** 
 
 **100% local · Zero uploads · Zero telemetry · Loopback-only HTTP 206 streaming · Zero third-party Python dependencies.**
 
-[简体中文文档 (README.zh-CN.md)](README.zh-CN.md) · Sister plugin: [Office & HTML Local Preview](https://github.com/Fidevora/office-preview-plugin)
+[简体中文文档 (README.zh-CN.md)](README.zh-CN.md) · [Watch Full MP4 Demo (17s)](https://github.com/Fidevora/media-preview-plugin/releases/download/v0.1.1/media-preview-demo.mp4) · Sister plugin: [Office & HTML Local Preview](https://github.com/Fidevora/office-preview-plugin)
+
+---
+
+## Live Demo
+
+> Recorded using the real bundled `ui/app.html` frontend and real `media_preview_server.py` HTTP 206 Range streaming backend on clean sample files (including a 12.8 MB 1080p MP4) in a simulated workspace shell.
+
+![Video & Audio Local Preview Demo](assets/demo.gif)
 
 ---
 
@@ -39,6 +47,14 @@ By default, clicking `.mp4`, `.mov`, or `.mp3` links in Antigravity either shows
   - Automatic light/dark host theme matching.
 
 > **Note on UI Language**: The bundled side-pane toolbar labels are currently in Simplified Chinese while the manifest and docs are bilingual (English / Simplified Chinese).
+
+---
+
+## Screenshots
+
+| Vertical 9:16 + Subtitles (`.mp4`) | Landscape 16:9 + `ffprobe` Drawer | Studio Audio Player (`.mp3`) |
+| :---: | :---: | :---: |
+| ![Vertical MP4 preview](assets/screenshot-video-vertical.png) | ![Landscape MP4 preview](assets/screenshot-video-landscape.png) | ![Audio preview](assets/screenshot-audio.png) |
 
 ---
 
@@ -103,7 +119,7 @@ media-preview-plugin/
 ├── ui/app.html                      # Pre-bundled single-file MCP App player UI
 ├── web/                             # Frontend source & esbuild build script
 ├── skills/media-preview/SKILL.md    # Skill guidance for agent invocations
-├── assets/logo.svg                  # Plugin icon
+├── assets/                          # Logo SVG, demo GIF, screenshots & social preview
 ├── tests/test_server.py             # Unit, HTTP 206 Range, auth & MCP protocol tests
 ├── install.sh                       # Local installer (~/.gemini/config/plugins/media-preview/)
 ├── README.zh-CN.md                  # Full Simplified Chinese documentation

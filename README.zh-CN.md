@@ -1,7 +1,7 @@
 # 视频与音频本地流式预览（Video & Audio Local Preview）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-D96B27.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.1.0-2E6B30.svg)](https://github.com/Fidevora/media-preview-plugin/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/Release-v0.1.1-2E6B30.svg)](https://github.com/Fidevora/media-preview-plugin/releases/tag/v0.1.1)
 [![MCP App](https://img.shields.io/badge/Protocol-MCP%20Apps-634E40.svg)](https://antigravity.google/docs/mcp-apps)
 [![零 Python 依赖](https://img.shields.io/badge/Python%20依赖-0%20(仅标准库)-2B5B84.svg)](#快速安装)
 
@@ -9,7 +9,15 @@
 
 **100% 本地运行 · 零上传 · 零遥测 · 仅本机回环 HTTP 206 分段流 · 零第三方 Python 依赖。**
 
-[English Documentation (README.md)](README.md) · 姊妹插件：[Office 与本地 HTML 预览 (office-preview-plugin)](https://github.com/Fidevora/office-preview-plugin)
+[English Documentation (README.md)](README.md) · [观看高清演示视频 (17s MP4)](https://github.com/Fidevora/media-preview-plugin/releases/download/v0.1.1/media-preview-demo.mp4) · 姊妹插件：[Office 与本地 HTML 预览 (office-preview-plugin)](https://github.com/Fidevora/office-preview-plugin)
+
+---
+
+## 实时演示
+
+> 由真实打包产物 `ui/app.html` 与真实 `media_preview_server.py` HTTP 206 流式后端在仿真工作区中加载干净演示样本（含 12.8 MB 1080p MP4）实机录制。
+
+![视频与音频本地流式预览演示](assets/demo.gif)
 
 ---
 
@@ -36,6 +44,14 @@
   - CSP（`_meta.ui.csp`）仅放行插件自身回环源（`http://127.0.0.1:<port>` 与 `http://localhost:<port>`），无任何外网访问。
   - 所有子进程均使用 `shell=False` 参数数组，前端 DOM 全部采用 `textContent` 构建（零 `innerHTML`）。
   - 自动跟随 Antigravity 浅色/深色主题。
+
+---
+
+## 界面截图
+
+| 竖屏 9:16 + 外挂字幕 (`.mp4`) | 横屏 16:9 + `ffprobe` 参数抽屉 | 音频波形播放器 (`.mp3`) |
+| :---: | :---: | :---: |
+| ![竖屏 MP4 预览](assets/screenshot-video-vertical.png) | ![横屏 MP4 预览](assets/screenshot-video-landscape.png) | ![音频预览](assets/screenshot-audio.png) |
 
 ---
 
@@ -96,7 +112,7 @@ media-preview-plugin/
 ├── ui/app.html                      # 预打包单文件 MCP App 播放器前端
 ├── web/                             # 前端源码与 esbuild 打包脚本
 ├── skills/media-preview/SKILL.md    # 供对话助手调用的技能说明
-├── assets/logo.svg                  # 插件图标
+├── assets/                          # 插件图标、演示 GIF、功能截图与封面图
 ├── tests/test_server.py             # 单元、Range 分段流、鉴权与 MCP 协议测试
 ├── install.sh                       # 本地安装脚本 (~/.gemini/config/plugins/media-preview/)
 ├── README.md                        # 英文主文档

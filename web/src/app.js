@@ -523,14 +523,14 @@ function renderPlayerView() {
   // Metadata details drawer
   const detailEntries = [
     { label: '路径', val: m.path, full: true },
-    { label: '流式模式', val: '本地 127.0.0.1 HTTP 206 Range（无 10 MB 限制）' },
+    { label: '流式模式', val: 'HTTP 206 本地回环流（无 10 MB 限制）' },
     { label: '容器 / 大小', val: `${m.ext.toUpperCase()} · ${m.sizeLabel}` },
   ];
-  if (m.resolution) detailEntries.push({ label: '画面 / 帧率', val: `${m.resolution}${m.fps ? ` @ ${m.fps} fps` : ''}` });
+  if (m.resolution) detailEntries.push({ label: '画面 / 帧率', val: `${m.resolution}${m.fps ? ` · ${m.fps}fps` : ''}` });
   if (m.videoCodec) detailEntries.push({ label: '视频编码', val: m.videoCodec });
   if (m.audioCodec) {
     const aParts = [m.audioCodec];
-    if (m.sampleRate) aParts.push(`${(m.sampleRate / 1000).toFixed(1)} kHz`);
+    if (m.sampleRate) aParts.push(`${(m.sampleRate / 1000).toFixed(0)}kHz`);
     if (m.channels) aParts.push(`${m.channels}ch`);
     detailEntries.push({ label: '音频编码', val: aParts.join(' · ') });
   }
@@ -578,8 +578,11 @@ function renderPlayerView() {
     audio.src = m.streamUrl;
     mediaEl = audio;
 
-    const tagBadges = [m.ext.replace('.', '').toUpperCase(), m.sizeLabel];
-    if (m.audioCodec) tagBadges.push(m.audioCodec.toUpperCase());
+    const extTag = m.ext.replace('.', '').toUpperCase();
+    const tagBadges = [extTag, m.sizeLabel];
+    const codecTag = m.audioCodec ? m.audioCodec.toUpperCase() : '';
+    if (codecTag && codecTag !== extTag) tagBadges.push(codecTag);
+    if (m.sampleRate) tagBadges.push(`${(m.sampleRate / 1000).toFixed(0)} kHz`);
     if (m.bitrateKbps) tagBadges.push(`${m.bitrateKbps} kbps`);
 
     stage = el('div', { class: 'stage audio-stage' }, [

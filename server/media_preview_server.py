@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 SERVER_NAME = "media-preview-server"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.1.1"
 APP_URI = "ui://media-preview/app.html"
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 
@@ -227,21 +227,32 @@ def find_sidecar_subtitle(real_path: str) -> Optional[str]:
         exact = parent / f"{stem}{ext}"
         if exact.is_file():
             return str(exact)
-    # Match sibling subtitle sharing prefix or unique .srt/.vtt in deliverable folder
+    # Match sibling subtitle sharing prefix or unique .srt/.vtt in single-video folder
     try:
+        entries = list(parent.iterdir())
         subs = sorted(
-            [f for f in parent.iterdir() if f.is_file() and f.suffix.lower() in (".srt", ".vtt")],
+            [f for f in entries if f.is_file() and f.suffix.lower() in (".srt", ".vtt")],
             key=lambda x: x.name,
         )
+        videos = [f for f in entries if f.is_file() and f.suffix.lower() in VIDEO_EXTS]
     except OSError:
         return None
-    if len(subs) == 1:
-        return str(subs[0])
-    prefix_tok = stem.split("_")[0]
-    if prefix_tok and len(prefix_tok) >= 2:
+    if not subs:
+        return None
+    # Prefer longest common underscore-prefix match (ignoring generic single-word prefixes)
+    stem_parts = [tok for tok in stem.split("_") if tok]
+    if len(stem_parts) >= 2:
+        prefix2 = f"{stem_parts[0]}_{stem_parts[1]}"
         for f in subs:
-            if f.stem.startswith(prefix_tok):
+            if f.stem.startswith(prefix2):
                 return str(f)
+    prefix1 = stem_parts[0] if stem_parts else ""
+    if prefix1 and len(prefix1) >= 2 and prefix1.lower() not in {"demo", "test", "video", "clip", "final", "output"}:
+        for f in subs:
+            if f.stem.startswith(prefix1):
+                return str(f)
+    if len(subs) == 1 and len(videos) <= 1:
+        return str(subs[0])
     return None
 
 
